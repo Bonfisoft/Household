@@ -1,0 +1,114 @@
+<div class="auth-page">
+  <mat-card class="auth-card">
+    <mat-card-header>
+      <mat-card-title>Create your HouseHold</mat-card-title>
+    </mat-card-header>
+
+    <mat-card-content>
+      @if (error()) {
+        <p class="auth-error" role="alert">{{ error() }}</p>
+      }
+
+      <mat-stepper orientation="vertical" #stepper linear>
+
+        <!-- Step 1: Account details -->
+        <mat-step [stepControl]="accountForm" label="Your account">
+          <form [formGroup]="accountForm" novalidate>
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>Full name</mat-label>
+              <input matInput formControlName="name" autocomplete="name" />
+              @if (accountForm.controls.name.hasError('required') && accountForm.controls.name.touched) {
+                <mat-error>Name is required</mat-error>
+              }
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>Email</mat-label>
+              <input matInput type="email" formControlName="email" autocomplete="email" />
+              @if (accountForm.controls.email.hasError('required') && accountForm.controls.email.touched) {
+                <mat-error>Email is required</mat-error>
+              } @else if (accountForm.controls.email.hasError('email') && accountForm.controls.email.touched) {
+                <mat-error>Enter a valid email address</mat-error>
+              }
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>Password</mat-label>
+              <input
+                matInput
+                [type]="hidePassword() ? 'password' : 'text'"
+                formControlName="password"
+                autocomplete="new-password"
+              />
+              <button matSuffix mat-icon-button type="button" (click)="hidePassword.set(!hidePassword())">
+                <mat-icon>{{ hidePassword() ? 'visibility_off' : 'visibility' }}</mat-icon>
+              </button>
+              @if (accountForm.controls.password.hasError('minlength') && accountForm.controls.password.touched) {
+                <mat-error>Password must be at least 8 characters</mat-error>
+              }
+            </mat-form-field>
+
+            <div class="step-actions">
+              <button mat-flat-button color="primary" matStepperNext type="button" [disabled]="accountForm.invalid">
+                Next
+              </button>
+            </div>
+          </form>
+        </mat-step>
+
+        <!-- Step 2: Household details -->
+        <mat-step [stepControl]="householdForm" label="Your household">
+          <form [formGroup]="householdForm" novalidate>
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>Household name</mat-label>
+              <input matInput formControlName="householdName" />
+              @if (householdForm.controls.householdName.hasError('required') && householdForm.controls.householdName.touched) {
+                <mat-error>Household name is required</mat-error>
+              }
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>Timezone</mat-label>
+              <mat-select formControlName="timezone">
+                @for (tz of timezones; track tz) {
+                  <mat-option [value]="tz">{{ tz }}</mat-option>
+                }
+              </mat-select>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>Currency</mat-label>
+              <mat-select formControlName="currency">
+                @for (c of currencies; track c) {
+                  <mat-option [value]="c">{{ c }}</mat-option>
+                }
+              </mat-select>
+            </mat-form-field>
+
+            <div class="step-actions">
+              <button mat-button matStepperPrevious type="button">Back</button>
+              <button
+                mat-flat-button
+                color="primary"
+                type="button"
+                [disabled]="householdForm.invalid || loading()"
+                (click)="onFinish()"
+              >
+                @if (loading()) {
+                  <mat-spinner diameter="20" />
+                } @else {
+                  Create household
+                }
+              </button>
+            </div>
+          </form>
+        </mat-step>
+
+      </mat-stepper>
+    </mat-card-content>
+
+    <mat-card-actions align="end">
+      <a mat-button [routerLink]="['/login']">Already have an account?</a>
+    </mat-card-actions>
+  </mat-card>
+</div>

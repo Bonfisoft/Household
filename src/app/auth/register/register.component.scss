@@ -1,0 +1,35 @@
+.auth-page {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  min-height: 100dvh;
+  padding: 16px;
+  background: var(--mat-sys-surface-container-low, #f7f2fa);
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 480px;
+  margin-top: 16px;
+}
+
+.full-width {
+  width: 100%;
+}
+
+.step-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+  margin-top: 8px;
+  padding-bottom: 8px;
+}
+
+.auth-error {
+  color: var(--mat-sys-error, #b3261e);
+  background: var(--mat-sys-error-container, #f9dedc);
+  border-radius: 4px;
+  padding: 12px;
+  margin-bottom: 16px;
+  font-size: 14px;
+}
