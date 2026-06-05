@@ -1,0 +1,58 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+}
+
+.app-toolbar {
+  flex-shrink: 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.app-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--spacing-md, 16px);
+  padding-bottom: calc(var(--bottom-nav-height, 64px) + var(--spacing-md, 16px));
+}
+
+.bottom-nav {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-around;
+  align-items: center;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: var(--bottom-nav-height, 64px);
+  background-color: var(--mat-sys-surface, #fffbfe);
+  border-top: 1px solid var(--mat-sys-outline-variant, #cac4d0);
+  z-index: 100;
+}
+
+.nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  min-height: 48px;
+  min-width: 48px;
+  gap: 4px;
+  text-decoration: none;
+  color: var(--mat-sys-on-surface-variant, #49454f);
+  transition: color 0.2s ease;
+
+  &.active {
+    color: var(--mat-sys-primary, #6750a4);
+  }
+}
+
+.nav-label {
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1;
+}

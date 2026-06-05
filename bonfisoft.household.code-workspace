@@ -1,0 +1,72 @@
+{
+	"folders": [
+		{
+			"path": "."
+		}
+	],
+	"settings": {
+		"workbench.colorCustomizations": {
+			"activityBar.activeBackground": "#fa1b49",
+			"activityBar.background": "#fa1b49",
+			"activityBar.foreground": "#e7e7e7",
+			"activityBar.inactiveForeground": "#e7e7e799",
+			"activityBarBadge.background": "#155e02",
+			"activityBarBadge.foreground": "#e7e7e7",
+			"commandCenter.border": "#e7e7e799",
+			"sash.hoverBorder": "#fa1b49",
+			"statusBar.background": "#dd0531",
+			"statusBar.foreground": "#e7e7e7",
+			"statusBarItem.hoverBackground": "#fa1b49",
+			"statusBarItem.remoteBackground": "#dd0531",
+			"statusBarItem.remoteForeground": "#e7e7e7",
+			"titleBar.activeBackground": "#dd0531",
+			"titleBar.activeForeground": "#e7e7e7",
+			"titleBar.inactiveBackground": "#dd053199",
+			"titleBar.inactiveForeground": "#e7e7e799"
+		},
+		"peacock.remoteColor": "#dd0531",
+"actionButtons": {
+            "reloadButton": null,
+            "loadNpmCommands": false,
+            "commands": [
+                {
+                    "name": "🌐 Dev",
+                    "color": "#4fc3f7",
+                    "useVsCodeApi": true,
+                    "command": "simpleBrowser.show",
+                    "args": [
+                        "https://localhost:7100/"
+                    ]
+                },
+                {
+                    "name": "🌐 Dino",
+                    "color": "#4fc3f7",
+                    "useVsCodeApi": true,
+                    "command": "simpleBrowser.show",
+                    "args": [
+                        "https://dino.bundysugar.com.au/focus/docuflow"
+                    ]
+                },
+                {
+                    "name": "🌐 Mira",
+                    "color": "#4fc3f7",
+                    "useVsCodeApi": true,
+                    "command": "simpleBrowser.show",
+                    "args": [
+                        "https://mira.bundysugar.com.au/focus/docuflow"
+                    ]
+                },
+                {
+                    "name": "🏷️ Release",
+                    "color": "#66bb6a",
+                    "command": ".\\Scripts\\release.ps1"
+                },
+                {
+                    "name": "🚀 Publish",
+                    "color": "#ff9800",
+                    "command": ".\\Scripts\\publish.ps1"
+                }
+            ]
+        },		
+	}
+}

@@ -1,1 +1,95 @@
-/* You can add global styles to this file, and also import other style files */
+@use '@angular/material' as mat;
+
+// ============================================================
+// Angular Material 3 — custom theme
+// ============================================================
+$household-theme: mat.define-theme((
+  color: (
+    theme-type: light,
+    primary: mat.$violet-palette,
+  ),
+  typography: (
+    brand-family: 'Roboto, sans-serif',
+  ),
+  density: (
+    scale: 0,
+  ),
+));
+
+html {
+  @include mat.all-component-themes($household-theme);
+}
+
+// ============================================================
+// Design tokens
+// ============================================================
+:root {
+  // Spacing
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+
+  // Layout
+  --bottom-nav-height: 64px;
+  --toolbar-height: 64px;
+
+  // Touch targets (WCAG 2.5.5)
+  --touch-target-min: 48px;
+}
+
+// Dark mode token overrides
+@media (prefers-color-scheme: dark) {
+  html {
+    @include mat.all-component-colors(
+      mat.define-theme((
+        color: (
+          theme-type: dark,
+          primary: mat.$violet-palette,
+        ),
+      ))
+    );
+  }
+}
+
+// ============================================================
+// Mobile-first breakpoint system
+// ============================================================
+$breakpoints: (
+  'sm':  480px,
+  'md':  768px,
+  'lg':  1024px,
+  'xl':  1280px,
+);
+
+@mixin respond-to($bp) {
+  @media (min-width: map-get($breakpoints, $bp)) {
+    @content;
+  }
+}
+
+// ============================================================
+// Global resets & base styles
+// ============================================================
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  font-family: Roboto, 'Helvetica Neue', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+// Minimum touch target size for all interactive elements
+button,
+a,
+[role='button'],
+mat-list-item {
+  min-height: var(--touch-target-min);
+  min-width: var(--touch-target-min);
+}

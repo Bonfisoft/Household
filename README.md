@@ -1,59 +1,70 @@
-# Household
+# HouseHold
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.14.
+[![License: AGPL-3.0](https://img.shields.io/badge/License-AGPL%20v3-blue.svg)](LICENSE)
 
-## Development server
+**An offline-first, mobile-first Progressive Web Application for home inventory management and garage sale staging.** HouseHold bridges the gap between cataloguing household assets and listing them for resale — with AI-powered item recognition, encrypted local storage, real-time multi-device sync, and frictionless marketplace listing generation.
 
-To start a local development server, run:
+---
 
-```bash
-ng serve
-```
+## Tech Stack
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+| | |
+|---|---|
+| **Frontend** | Angular 21 · Standalone components · Signals · Native control flow |
+| **UI** | Angular Material 3 · SCSS · Mobile-first responsive |
+| **PWA** | `@angular/service-worker` · Offline shell · Background sync |
+| **Backend** | [Appwrite](https://appwrite.io) — Auth · Database · Storage · Edge Functions · Sites |
+| **Local DB** | RxDB · AES-256 encryption · Appwrite replication |
+| **AI** | Google Gemini / OpenAI / Anthropic via Appwrite Edge Functions |
+| **Scanning** | `html5-qrcode` · Web NFC API (Android) |
+| **Testing** | Vitest · Playwright · `@axe-core/playwright` · Lighthouse CI |
 
-## Code scaffolding
+---
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Documentation
 
-```bash
-ng generate component component-name
-```
+| # | Document | Description |
+|---|---|---|
+| 01 | [Architecture](documentation/01-architecture.md) | Tech stack, Angular patterns, data flow, code standards |
+| 02 | [Data Models](documentation/02-data-models.md) | Entity schemas — Items, Locations (tree), Users, Events |
+| 03 | [Offline & Sync](documentation/03-offline-sync.md) | RxDB, AES encryption, Appwrite replication, conflict resolution |
+| 04 | [AI Agents](documentation/04-ai-agents.md) | Vision, Valuation, Copywriter, and Receipt Parser agents |
+| 05 | [Hardware Scanning](documentation/05-hardware-scanning.md) | Barcode/QR scanning, NFC/RFID, QR label printing |
+| 06 | [Marketplace Syndication](documentation/06-marketplace-syndication.md) | Frictionless listing flow, Web Share API, deep links |
+| 07 | [Auth & Users](documentation/07-auth-and-users.md) | Appwrite Auth, invite links, kiosk mode |
+| 08 | [Testing Strategy](documentation/08-testing-strategy.md) | TDD, Vitest, Playwright device matrix, Axe, Lighthouse CI |
+| 09 | [Phased Roadmap](documentation/09-phased-roadmap.md) | 8-phase development plan with Phase backlogs |
+| 10 | [PWA & Mobile-First](documentation/10-pwa-mobile-first.md) | Manifest, service worker, install prompt, SCSS breakpoints |
+| 11 | [Suggested Features](documentation/11-suggested-features.md) | Future enhancement ideas and contribution opportunities |
+| 12 | [Contributing Guide](documentation/12-contributing.md) | Branching, commits, PR checklist, TDD rules, code style |
+| 13 | [Deploy — Appwrite Sites](documentation/13-deployment-appwrite-sites.md) | Host the PWA via Appwrite Sites (cloud or self-hosted) |
+| 14 | [Deploy — Self-Hosted](documentation/14-deployment-self-hosted.md) | Docker Compose + Portainer stack, backups, upgrades |
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+---
 
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
+## Quick Start
 
 ```bash
-ng e2e
+# Install dependencies
+npm install
+
+# Start dev server
+npm start
+
+# Run tests
+npm test
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+For backend setup, see [Deploy — Self-Hosted](documentation/14-deployment-self-hosted.md) or [Deploy — Appwrite Sites](documentation/13-deployment-appwrite-sites.md).
 
-## Additional Resources
+---
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+## Contributing
+
+HouseHold is open-source. See [CONTRIBUTING.md](CONTRIBUTING.md) for how to get involved — branching strategy, commit conventions, TDD requirements, and the PR checklist.
+
+---
+
+## License
+
+HouseHold is licensed under the [GNU Affero General Public License v3.0](LICENSE) (AGPL-3.0). Any modifications — including those deployed as a network service — must be made available under the same license.

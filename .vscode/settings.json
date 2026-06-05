@@ -1,0 +1,9 @@
+{
+  "files.exclude": {
+    "node_modules": true,
+    ".angular": true,
+    ".git": true,
+    ".DS_Store": true
+  },
+  "vitest.configFile": "vite.config.mts"
+}
